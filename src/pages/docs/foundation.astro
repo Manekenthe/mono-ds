@@ -1,0 +1,349 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { colors, typography, spacing, radius, border, motion, icons, contrast, buildTailwind } from '../../lib/tokens.mjs';
+import cssRaw from '../../styles/tokens.css?raw';
+
+const tailwindRaw = buildTailwind();
+
+const sections = [
+  { id: 'colors', title: 'Colors', sub: [
+    { id: 'colors-core', title: 'Core' },
+    { id: 'colors-status', title: 'Status' },
+    { id: 'colors-other', title: 'Other' },
+    { id: 'colors-contrast', title: 'Contrast' },
+  ]},
+  { id: 'typography', title: 'Typography' },
+  { id: 'spacing', title: 'Spacing' },
+  { id: 'radius', title: 'Radius' },
+  { id: 'border', title: 'Border' },
+  { id: 'motion', title: 'Motion' },
+  { id: 'icons', title: 'Icons' },
+  { id: 'tokens', title: 'Tokens' },
+];
+
+// name -> hex lookup, for the contrast table
+const hex = {};
+[...colors.core, ...colors.other].forEach((c) => { hex[c.name] = c.value; });
+colors.status.forEach((c) => { hex[c.name] = c.value; hex[`${c.name}-hover`] = c.hover; hex[`${c.name}-subtle`] = c.subtle; });
+
+const pairs = [
+  ['on-surface', 'neutral', 'Body text'],
+  ['muted', 'neutral', 'Secondary text'],
+  ['muted', 'surface', 'Descriptions on raised surfaces'],
+  ['neutral', 'on-surface', 'Text on default button and badge'],
+  ['on-surface', 'primary', 'Text on info button and badge'],
+  ['on-surface', 'success', 'Text on success button and badge'],
+  ['on-surface', 'warning', 'Text on warning button and badge'],
+  ['on-surface', 'error', 'Text on destructive button and badge'],
+  ['primary', 'primary-subtle', 'Light badge and alert'],
+  ['success', 'success-subtle', 'Light badge and alert'],
+  ['warning', 'warning-subtle', 'Light badge and alert'],
+  ['error', 'error-subtle', 'Light badge and alert'],
+  ['border', 'neutral', 'Stroke around controls (non-text)'],
+].map(([fg, bg, use]) => {
+  const ratio = contrast(hex[fg], hex[bg]);
+  const level = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'Large text, UI' : 'Fail';
+  const tone = ratio >= 4.5 ? '#22C55E' : ratio >= 3 ? '#E36209' : '#EF4444';
+  return { fg, bg, use, ratio: ratio.toFixed(2), level, tone, fgHex: hex[fg], bgHex: hex[bg] };
+});
+
+const sx = 'font-family:inherit;';
+---
+
+<DocsLayout title="Foundation" description="Colors, typography, spacing, radius and borders." sections={sections}>
+
+  <h1 class="font-mono font-medium text-white" style="font-size:20px; line-height:32px; margin-bottom:4px;">Foundation</h1>
+  <p class="font-mono text-[#A0A0A0]" style="font-size:16px; line-height:24px; font-weight:400; margin-bottom:16px;">The values every component is built from: colors, type, spacing, radius and borders.</p>
+  <div class="font-mono" style="border:1px solid #2A2A2A; border-radius:8px; padding:12px 16px; margin-bottom:48px; font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">
+    Interim version, collected from the components built so far. A light theme, shadows and full color scales are not defined yet.
+  </div>
+
+  <!-- COLORS -->
+  <section id="colors" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Colors</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">The interface is dark only. Click a value to copy it.</p>
+
+    <h3 id="colors-core" class="font-mono font-medium text-white" style="font-size:14px; line-height:20px; margin-bottom:12px;">Core</h3>
+    <div class="grid-auto" style="margin-bottom:32px;">
+      {colors.core.map((c) => (
+        <div style="border:1px solid #2A2A2A; border-radius:8px; overflow:hidden; background:#121212;">
+          <div style={`height:64px; background:${c.value}; ${c.value === '#121212' ? 'border-bottom:1px solid #2A2A2A;' : ''}`}></div>
+          <div style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+            <span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">{c.name}{c.alias && <span style="color:#A0A0A0; font-weight:400;"> / {c.alias}</span>}</span>
+            <span class="copy font-mono" data-copy={c.value} style="font-size:12px; line-height:16px; color:#A0A0A0;">{c.value}</span>
+            <span class="copy font-mono" data-copy={`var(--color-${c.name})`} style="font-size:12px; line-height:16px; color:#A0A0A0;">--color-{c.name}</span>
+            <span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0; margin-top:4px;">{c.usage}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h3 id="colors-status" class="font-mono font-medium text-white" style="font-size:14px; line-height:20px; margin-bottom:4px;">Status</h3>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:12px; line-height:16px; font-weight:500; margin-bottom:12px;">Each status color has a fill, a hover shade and a subtle tint (5% of the color over neutral) for light badges and alerts.</p>
+    <div class="grid-auto" style="margin-bottom:32px;">
+      {colors.status.map((c) => (
+        <div style="border:1px solid #2A2A2A; border-radius:8px; overflow:hidden; background:#121212;">
+          <div style={`height:64px; background:${c.value};`}></div>
+          <div style="display:flex; height:24px;">
+            <div style={`flex:1; background:${c.hover};`}></div>
+            <div style={`flex:1; background:${c.subtle}; border-left:1px solid #2A2A2A;`}></div>
+          </div>
+          <div style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+            <span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">{c.name}</span>
+            <span class="copy font-mono" data-copy={c.value} style="font-size:12px; line-height:16px; color:#A0A0A0;">{c.value} fill</span>
+            <span class="copy font-mono" data-copy={c.hover} style="font-size:12px; line-height:16px; color:#A0A0A0;">{c.hover} hover</span>
+            <span class="copy font-mono" data-copy={c.subtle} style="font-size:12px; line-height:16px; color:#A0A0A0;">{c.subtle} subtle</span>
+            <span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0; margin-top:4px;">{c.usage}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h3 id="colors-other" class="font-mono font-medium text-white" style="font-size:14px; line-height:20px; margin-bottom:12px;">Other</h3>
+    <div class="grid-auto" style="margin-bottom:32px;">
+      {colors.other.map((c) => (
+        <div style="border:1px solid #2A2A2A; border-radius:8px; overflow:hidden; background:#121212;">
+          <div style={`height:48px; background:${c.value};`}></div>
+          <div style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+            <span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">{c.name}</span>
+            <span class="copy font-mono" data-copy={c.value} style="font-size:12px; line-height:16px; color:#A0A0A0;">{c.value}</span>
+            <span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0; margin-top:4px;">{c.usage}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h3 id="colors-contrast" class="font-mono font-medium text-white" style="font-size:14px; line-height:20px; margin-bottom:4px;">Contrast</h3>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:12px; line-height:16px; font-weight:500; margin-bottom:12px;">WCAG contrast of the pairs the components use. Body text needs 4.5 (AA), large text and UI shapes need 3.</p>
+    <div class="scroll-x" style="border:1px solid #2A2A2A; border-radius:8px;">
+      <table class="font-mono" style="width:100%; font-size:12px; line-height:20px; border-collapse:collapse;">
+        <thead><tr style="border-bottom:1px solid #2A2A2A;">
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Pair</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Used for</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Ratio</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Level</th>
+        </tr></thead>
+        <tbody>
+          {pairs.map((p, i) => (
+            <tr style={`${i % 2 === 0 ? 'background:#1A1A1A;' : ''} border-bottom:1px solid #2A2A2A;`}>
+              <td style="padding:12px 16px; white-space:nowrap;">
+                <span style={`display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-1px; margin-right:8px; background:${p.fgHex}; box-shadow:0 0 0 0.5px #A0A0A0;`}></span><span style="color:#FFFFFF;">{p.fg}</span>
+                <span style="color:#A0A0A0;"> on </span>
+                <span style={`display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-1px; margin-right:8px; background:${p.bgHex}; box-shadow:0 0 0 0.5px #A0A0A0;`}></span><span style="color:#FFFFFF;">{p.bg}</span>
+              </td>
+              <td style="padding:12px 16px; color:#A0A0A0;">{p.use}</td>
+              <td style="padding:12px 16px; color:#FFFFFF;">{p.ratio}</td>
+              <td style={`padding:12px 16px; color:${p.tone};`}>{p.level}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section id="typography" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Typography</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">One family, two weights. Geist Mono is used for everything, including body text.</p>
+
+    <div style="border:1px solid #2A2A2A; border-radius:8px; padding:24px; margin-bottom:16px; background:#121212;">
+      <div class="font-mono" style="font-size:20px; line-height:32px; font-weight:500; color:#FFFFFF;">{typography.family.name}</div>
+      <div class="font-mono" style="font-size:14px; line-height:20px; color:#A0A0A0; margin-top:4px;">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div style="display:flex; gap:24px; margin-top:16px; flex-wrap:wrap;">
+        {typography.weights.map((w) => (
+          <div>
+            <div class="font-mono" style={`font-size:14px; line-height:20px; font-weight:${w.value}; color:#FFFFFF;`}>{w.name} {w.value}</div>
+            <div class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">{w.usage}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="scroll-x" style="border:1px solid #2A2A2A; border-radius:8px;">
+      <table class="font-mono" style="width:100%; font-size:12px; line-height:20px; border-collapse:collapse;">
+        <thead><tr style="border-bottom:1px solid #2A2A2A;">
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Token</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Size / line</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Sample</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Used for</th>
+        </tr></thead>
+        <tbody>
+          {typography.scale.map((t, i) => (
+            <tr style={`${i % 2 === 0 ? 'background:#1A1A1A;' : ''} border-bottom:1px solid #2A2A2A;`}>
+              <td style="padding:12px 16px; color:#55CFFF; white-space:nowrap;">--text-{t.name}</td>
+              <td style="padding:12px 16px; color:#FFFFFF; white-space:nowrap;">{t.size} / {t.line}</td>
+              <td style={`padding:12px 16px; color:#FFFFFF; white-space:nowrap; font-size:${t.size}px; line-height:${t.line}px;`}>The quick brown fox</td>
+              <td style="padding:12px 16px; color:#A0A0A0;">{t.usage}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section id="spacing" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Spacing</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">Values are named by their pixel size. Everything except 2 sits on a 4px grid, so 4, 8, 12, 16, 24, 32 and 48 map to Tailwind's default scale.</p>
+    <div style="border:1px solid #2A2A2A; border-radius:8px; padding:8px 24px; background:#121212;">
+      {spacing.map((s, i) => (
+        <div style={`display:flex; align-items:center; gap:16px; padding:12px 0; ${i < spacing.length - 1 ? 'border-bottom:1px solid #2A2A2A;' : ''}`}>
+          <span class="copy font-mono" data-copy={`var(--space-${s.value})`} style="width:96px; flex-shrink:0; font-size:12px; line-height:16px; color:#55CFFF;">--space-{s.value}</span>
+          <span style="width:64px; flex-shrink:0;"><span style={`display:block; width:${s.value}px; height:16px; background:#0071FC; border-radius:2px;`}></span></span>
+          <span class="font-mono" style="flex:1; font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">{s.usage}</span>
+          <span class="font-mono" style="font-size:12px; line-height:16px; color:#A0A0A0; border:1px solid #2A2A2A; border-radius:4px; padding:0 6px;">{s.scope}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- RADIUS -->
+  <section id="radius" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Radius</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">Five steps, from small controls to fully round shapes.</p>
+    <div class="grid-auto">
+      {radius.map((r) => (
+        <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+          <div style={`width:64px; height:64px; background:#1A1A1A; border-radius:${r.value}px; box-shadow:0 0 0 0.5px #A0A0A0, inset 0 0 0 0.5px #A0A0A0;`}></div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <span class="copy font-mono font-medium text-white" data-copy={`var(--radius-${r.name})`} style="font-size:14px; line-height:20px;">{r.name} <span style="color:#A0A0A0; font-weight:400;">{r.value === 9999 ? '9999px' : `${r.value}px`}</span></span>
+            <span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">{r.usage}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- BORDER -->
+  <section id="border" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Border</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">Strokes are centered on the edge (half inside, half outside) and drawn with a box-shadow, so they never change the size of a component.</p>
+    <div class="grid-auto">
+      <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+        <div style="width:96px; height:48px; background:#1A1A1A; border-radius:8px; box-shadow:0 0 0 0.5px #2A2A2A, inset 0 0 0 0.5px #2A2A2A;"></div>
+        <div><span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">Default</span><br /><span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">1px, border color. Boxes, cards, alerts, outline badge.</span></div>
+      </div>
+      <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+        <div style="width:96px; height:48px; background:#1A1A1A; border-radius:8px; box-shadow:0 0 0 0.5px #A0A0A0, inset 0 0 0 0.5px #A0A0A0;"></div>
+        <div><span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">Selected</span><br /><span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">1px, muted. Selected card.</span></div>
+      </div>
+      <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+        <div style="width:96px; height:48px; background:#1D1515; border-radius:8px; box-shadow:0 0 0 0.5px #EF4444, inset 0 0 0 0.5px #EF4444;"></div>
+        <div><span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">Status</span><br /><span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">1px, status color over its subtle tint. Light badge, alert.</span></div>
+      </div>
+      <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+        <div style={`width:96px; height:48px; background:#1A1A1A; border-radius:8px; margin:${border.focus.offset}px; outline:${border.focus.width}px solid #0071FC; outline-offset:${border.focus.offset}px;`}></div>
+        <div><span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">Focus ring</span><br /><span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">{border.focus.width}px primary, {border.focus.offset}px offset. Keyboard focus only.</span></div>
+      </div>
+      <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+        <div style="height:48px; display:flex; align-items:center;">
+          <span style="width:32px; height:32px; border-radius:9999px; background:#2A2A2A; box-shadow:0 0 0 0.75px #121212;"></span>
+          <span style="width:32px; height:32px; border-radius:9999px; background:#A0A0A0; margin-left:-8px; box-shadow:0 0 0 0.75px #121212, inset 0 0 0 0.75px #121212;"></span>
+        </div>
+        <div><span class="font-mono font-medium text-white" style="font-size:14px; line-height:20px;">Ring</span><br /><span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">1.5px, neutral. Separates overlapping avatars.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Motion</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">Short and quiet. Hover feedback is a 150ms fade, content reveals use an eased curve.</p>
+    <div class="scroll-x" style="border:1px solid #2A2A2A; border-radius:8px;">
+      <table class="font-mono" style="width:100%; font-size:12px; line-height:20px; border-collapse:collapse;">
+        <thead><tr style="border-bottom:1px solid #2A2A2A;">
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Token</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Duration</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Easing</th>
+          <th style="text-align:left; padding:12px 16px; color:#A0A0A0; font-weight:500; white-space:nowrap;">Used for</th>
+        </tr></thead>
+        <tbody>
+          {motion.map((m, i) => (
+            <tr style={`${i % 2 === 0 ? 'background:#1A1A1A;' : ''} border-bottom:1px solid #2A2A2A;`}>
+              <td style="padding:12px 16px; color:#55CFFF; white-space:nowrap;">--duration-{m.name}</td>
+              <td style="padding:12px 16px; color:#FFFFFF;">{m.value}</td>
+              <td style="padding:12px 16px; color:#A0A0A0; white-space:nowrap;">{m.easing ?? 'default'}</td>
+              <td style="padding:12px 16px; color:#A0A0A0;">{m.usage}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ICONS -->
+  <section id="icons" style="margin-bottom:48px;">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Icons</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">Icons come from the Carbon Design System and take the color of the surrounding text.</p>
+    <div class="grid-auto">
+      {icons.map((ic) => (
+        <div style="border:1px solid #2A2A2A; border-radius:8px; padding:16px; background:#121212; display:flex; flex-direction:column; gap:12px;">
+          <div style="height:32px; display:flex; align-items:center; color:#FFFFFF;">
+            <svg width={ic.value} height={ic.value} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.5 12L2 7.5L2.707 6.793L6.5 10.5855L13.293 3.793L14 4.5L6.5 12Z"></path></svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <span class="copy font-mono font-medium text-white" data-copy={`var(--icon-${ic.name})`} style="font-size:14px; line-height:20px;">{ic.name} <span style="color:#A0A0A0; font-weight:400;">{ic.value}px</span></span>
+            <span class="font-mono" style="font-size:12px; line-height:16px; font-weight:500; color:#A0A0A0;">{ic.usage}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section id="tokens">
+    <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">Tokens</h2>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:14px; line-height:20px; margin-bottom:24px;">All values above come from one file, <span style="color:#FFFFFF;">src/lib/tokens.mjs</span>. Run <span style="color:#FFFFFF;">npm run tokens</span> to regenerate the CSS variables below.</p>
+
+    <div style="border:1px solid #2A2A2A; background:#121212; border-radius:8px; overflow:hidden; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2A2A2A; padding:8px 16px;">
+        <span class="font-mono" style="font-size:12px; line-height:16px; color:#A0A0A0;">src/styles/tokens.css</span>
+        <button class="copy-btn" data-copy-target="css-code" aria-label="Copy" style="color:#A0A0A0; background:none; border:none; cursor:pointer; display:flex;"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z"></path><path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z"></path></svg></button>
+      </div>
+      <pre id="css-code" class="font-mono scroll-x" style="margin:0; padding:20px 24px; font-size:12px; line-height:20px; color:#FFFFFF; max-height:420px; overflow:auto;"><code>{cssRaw}</code></pre>
+    </div>
+
+    <div style="border:1px solid #2A2A2A; background:#121212; border-radius:8px; overflow:hidden;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2A2A2A; padding:8px 16px;">
+        <span class="font-mono" style="font-size:12px; line-height:16px; color:#A0A0A0;">Tailwind theme (proposal)</span>
+        <button class="copy-btn" data-copy-target="tw-code" aria-label="Copy" style="color:#A0A0A0; background:none; border:none; cursor:pointer; display:flex;"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z"></path><path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z"></path></svg></button>
+      </div>
+      <pre id="tw-code" class="font-mono scroll-x" style="margin:0; padding:20px 24px; font-size:12px; line-height:20px; color:#FFFFFF; max-height:420px; overflow:auto;"><code>{tailwindRaw}</code></pre>
+    </div>
+    <p class="font-mono text-[#A0A0A0]" style="font-size:12px; line-height:16px; font-weight:500; margin-top:12px;">The current tailwind.config.mjs defines lg as 16px and xl as 24px, and has no 12px step. The proposal above matches the radii the components actually use.</p>
+  </section>
+
+</DocsLayout>
+
+<style>
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .scroll-x { overflow-x: auto; }
+  .copy { cursor: pointer; transition: color 150ms; width: fit-content; }
+  .copy:hover { color: #FFFFFF !important; }
+  .copy-btn:hover { color: #FFFFFF !important; }
+</style>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var value = el.getAttribute('data-copy') || '';
+      navigator.clipboard.writeText(value).then(function () {
+        var html = el.innerHTML;
+        el.textContent = 'Copied';
+        el.style.color = '#22C55E';
+        setTimeout(function () { el.innerHTML = html; el.style.color = ''; }, 1200);
+      });
+    });
+  });
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target') || '');
+      if (!target) return;
+      navigator.clipboard.writeText((target.textContent || '').trim()).then(function () {
+        var html = btn.innerHTML;
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 32 32" fill="#22C55E"><path d="M13 24L4 15l1.41-1.41L13 21.17l13.59-13.58L28 9z"/></svg>';
+        setTimeout(function () { btn.innerHTML = html; }, 1500);
+      });
+    });
+  });
+</script>
