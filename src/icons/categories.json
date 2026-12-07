@@ -1,0 +1,14 @@
+{
+  "order": ["arrows"],
+  "labels": {},
+  "iconOrder": {
+    "arrows": [
+      "arrow-left", "arrow-right", "arrow-up", "arrow-down",
+      "arrow-up-left", "arrow-up-right", "arrow-down-left", "arrow-down-right",
+      "chevron-left", "chevron-right", "chevron-up", "chevron-down",
+      "caret-left", "caret-right", "caret-up", "caret-down",
+      "chevron-left-outline", "chevron-right-outline", "chevron-up-outline", "chevron-down-outline",
+      "page-first", "page-last", "up-to-top", "down-to-bottom"
+    ]
+  }
+}

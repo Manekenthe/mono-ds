@@ -1,0 +1,128 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import config from '../../icons/categories.json';
+
+// Every icon is a file: src/icons/<category>/<name>.svg  (see src/icons/README.md)
+const files = import.meta.glob('/src/icons/*/*.svg', { query: '?raw', import: 'default', eager: true });
+
+const byCategory = {};
+for (const [path, raw] of Object.entries(files)) {
+  const [, , , category, file] = path.split('/');
+  (byCategory[category] ||= []).push({ name: file.replace(/\.svg$/, ''), svg: String(raw).trim() });
+}
+
+const order = config.order || [];
+const ids = Object.keys(byCategory).sort((a, b) => {
+  const ia = order.indexOf(a), ib = order.indexOf(b);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  return a.localeCompare(b);
+});
+
+const titleCase = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const categories = ids.map((id) => ({
+  id,
+  title: (config.labels && config.labels[id]) || titleCase(id),
+  icons: byCategory[id].sort((a, b) => {
+    const o = (config.iconOrder && config.iconOrder[id]) || [];
+    const ia = o.indexOf(a.name), ib = o.indexOf(b.name);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
+    return a.name.localeCompare(b.name);
+  }),
+}));
+
+const sections = categories.map((c) => ({ id: c.id, title: c.title }));
+const total = categories.reduce((n, c) => n + c.icons.length, 0);
+---
+
+<DocsLayout title="Icons" description="Icons are visual symbols that represent ideas" sections={sections}>
+
+  <h1 class="font-mono font-medium text-white" style="font-size:20px; line-height:32px; margin-bottom:4px;">Icons</h1>
+  <p class="font-mono text-[#A0A0A0]" style="font-size:16px; line-height:24px; font-weight:400; margin-bottom:48px;">Icons are visual symbols that represent ideas</p>
+
+  <label class="icons-search font-mono">
+    <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M29 27.586l-7.552-7.552a11.018 11.018 0 10-1.414 1.414L27.586 29zM4 13a9 9 0 119 9 9.01 9.01 0 01-9-9z"/></svg>
+    <input id="icon-search" type="text" placeholder="Search for an icon ..." autocomplete="off" spellcheck="false" aria-label="Search for an icon" />
+  </label>
+
+  <div id="icon-categories">
+    {categories.map((c) => (
+      <section id={c.id} class="icons-cat" data-cat>
+        <h2 class="font-mono font-medium text-white" style="font-size:18px; line-height:32px; margin-bottom:8px;">{c.title}</h2>
+        <div class="icons-grid">
+          {c.icons.map((i) => (
+            <button type="button" class="icon-card font-mono" data-icon={i.name} data-svg={i.svg} title={`Copy ${i.name} as SVG`}>
+              <span class="icon-glyph" set:html={i.svg} />
+              <span class="icon-name">{i.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <p id="icons-empty" class="font-mono" hidden style="font-size:14px; line-height:20px; color:#A0A0A0; margin-top:32px;">No icons found.</p>
+  <p class="font-mono" style="font-size:12px; line-height:16px; color:#A0A0A0; margin-top:32px;">{total} icons. Click an icon to copy its SVG.</p>
+
+</DocsLayout>
+
+<style is:global>
+  .icons-search { display:flex; align-items:center; gap:10px; height:56px; padding:0 28px; margin-bottom:16px; border:1px solid #2A2A2A; border-radius:12px; background:#121212; color:#A0A0A0; transition:border-color 150ms, color 150ms; }
+  .icons-search:focus-within { border-color:#A0A0A0; color:#FFFFFF; }
+  .icons-search input { flex:1; min-width:0; background:transparent; border:0; outline:0; color:#FFFFFF; font-family:inherit; font-size:14px; line-height:20px; font-weight:400; }
+  .icons-search input::placeholder { color:#A0A0A0; opacity:1; }
+
+  .icons-cat { margin-top:0; margin-bottom:48px; scroll-margin-top:90px; }
+  .icons-cat:last-child { margin-bottom:0; }
+  .icons-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
+
+  .icon-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; aspect-ratio:1 / 1; padding:8px; border:0; border-radius:12px; background:#1A1A1A; color:#FFFFFF; cursor:pointer; transition:background-color 150ms; }
+  .icon-card:hover { background:#252525; }
+  .icon-card:focus-visible { outline:1px solid #0071FC; outline-offset:2px; }
+  .icon-glyph { display:block; width:24px; height:24px; }
+  .icon-glyph svg { display:block; width:24px; height:24px; }
+  .icon-name { max-width:100%; font-size:12px; line-height:16px; font-weight:400; color:#A0A0A0; text-align:center; overflow-wrap:anywhere; transition:color 150ms; }
+  .icon-card:hover .icon-name { color:#FFFFFF; }
+  .icon-card[data-copied] .icon-name { color:#22C55E; }
+</style>
+
+<script>
+  var input = document.getElementById('icon-search') as HTMLInputElement | null;
+  var cards = Array.from(document.querySelectorAll<HTMLButtonElement>('.icon-card'));
+  var cats = Array.from(document.querySelectorAll<HTMLElement>('[data-cat]'));
+  var empty = document.getElementById('icons-empty');
+
+  function filter() {
+    var q = (input && input.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (c) {
+      var hit = !q || (c.dataset.icon || '').indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    cats.forEach(function (sec) {
+      var any = sec.querySelector('.icon-card:not([style*="display: none"])');
+      sec.style.display = any ? '' : 'none';
+    });
+    if (empty) empty.hidden = visible > 0;
+  }
+  if (input) input.addEventListener('input', filter);
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      var svg = card.dataset.svg || '';
+      var label = card.querySelector('.icon-name') as HTMLElement | null;
+      var name = card.dataset.icon || '';
+      var done = function () {
+        card.setAttribute('data-copied', '');
+        if (label) label.textContent = 'Copied';
+        setTimeout(function () {
+          card.removeAttribute('data-copied');
+          if (label) label.textContent = name;
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(svg).then(done, function () {});
+      }
+    });
+  });
+</script>
