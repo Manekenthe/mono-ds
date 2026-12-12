@@ -42,10 +42,10 @@ export const AlertDialogContent = React.forwardRef<
           position: 'fixed',
           inset: 0,
           zIndex: 50,
-          // neutral 121212 at 40% with a 12px background blur
+          // neutral 121212 at 40% with a 9px background blur
           background: 'rgba(18, 18, 18, 0.4)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          backdropFilter: 'blur(9px)',
+          WebkitBackdropFilter: 'blur(9px)',
         }}
       />
       <AlertDialogPrimitive.Content
