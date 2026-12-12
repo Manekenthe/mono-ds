@@ -24,3 +24,31 @@ html, body {
   font-family: 'Geist Mono', monospace;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dialog motion (see --duration-dialog-* and --ease-dialog-* in tokens.css) */
+@keyframes mono-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes mono-dialog-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+@keyframes mono-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mono-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.mono-dialog-content[data-state="open"] {
+  animation: mono-dialog-in var(--duration-dialog-open, 220ms) var(--ease-dialog-open, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.mono-dialog-content[data-state="closed"] {
+  animation: mono-dialog-out var(--duration-dialog-close, 150ms) var(--ease-dialog-close, cubic-bezier(0.4, 0, 1, 1)) both;
+}
+.mono-dialog-overlay[data-state="open"] {
+  animation: mono-fade-in var(--duration-dialog-open, 220ms) var(--ease-dialog-open, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.mono-dialog-overlay[data-state="closed"] {
+  animation: mono-fade-out var(--duration-dialog-close, 150ms) var(--ease-dialog-close, cubic-bezier(0.4, 0, 1, 1)) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono-dialog-content, .mono-dialog-overlay { animation: none !important; }
+}

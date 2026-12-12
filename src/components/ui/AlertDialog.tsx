@@ -37,11 +37,20 @@ export const AlertDialogContent = React.forwardRef<
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay
-        style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(0, 0, 0, 0.6)' }}
+        className="mono-dialog-overlay"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 50,
+          // neutral 121212 at 40% with a 12px background blur
+          background: 'rgba(18, 18, 18, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+        }}
       />
       <AlertDialogPrimitive.Content
         ref={ref}
-        className="font-mono"
+        className="font-mono mono-dialog-content"
         onOpenAutoFocus={(event) => {
           onOpenAutoFocus?.(event);
           if (event.defaultPrevented) return;
@@ -60,7 +69,7 @@ export const AlertDialogContent = React.forwardRef<
           zIndex: 51,
           boxSizing: 'border-box',
           width: 'calc(100% - 32px)',
-          maxWidth: 460,
+          maxWidth: 480,
           maxHeight: 'calc(100% - 32px)',
           overflowY: 'auto',
           // 1px inner offset so the size matches the design (stroke is centered, 0.5px each way)

@@ -25,7 +25,12 @@ export function CheckboxCircle() {
   return <Checkbox circle>Circle checkbox</Checkbox>;
 }
 
-// 5. Card (fills its container, here 348px wide)
+// 5. Muted
+export function CheckboxMuted() {
+  return <Checkbox muted>Muted checkbox</Checkbox>;
+}
+
+// 6. Card (fills its container, here 348px wide)
 export function CheckboxCard() {
   return (
     <div style={{ width: 348, maxWidth: '100%' }}>

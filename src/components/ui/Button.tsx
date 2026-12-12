@@ -9,7 +9,7 @@ export type ButtonSize = 'sm' | 'default' | 'lg';
 const variantStyles: Record<ButtonVariant, { bg: string; bgHover: string; color: string; border?: string }> = {
   primary:     { bg: '#FFFFFF', bgHover: '#DFDFDF', color: '#121212' },
   secondary:   { bg: '#2A2A2A', bgHover: '#252525', color: '#FFFFFF' },
-  outline:     { bg: 'transparent', bgHover: '#2A2A2A', color: '#FFFFFF', border: '#2A2A2A' },
+  outline:     { bg: '#1A1A1A', bgHover: '#2A2A2A', color: '#FFFFFF', border: '#2A2A2A' },
   ghost:       { bg: 'transparent', bgHover: '#2A2A2A', color: '#FFFFFF' },
   link:        { bg: 'transparent', bgHover: 'transparent', color: '#FFFFFF' },
   info:        { bg: '#0071FC', bgHover: '#0062DC', color: '#FFFFFF' },

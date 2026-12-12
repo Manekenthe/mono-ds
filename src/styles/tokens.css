@@ -76,6 +76,10 @@
   --ease-accordion-open: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-accordion-close: 200ms;
   --ease-accordion-close: cubic-bezier(0.4, 0, 1, 1);
+  --duration-dialog-open: 220ms;
+  --ease-dialog-open: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-dialog-close: 150ms;
+  --ease-dialog-close: cubic-bezier(0.4, 0, 1, 1);
 
   /* Icon size */
   --icon-sm: 12px;

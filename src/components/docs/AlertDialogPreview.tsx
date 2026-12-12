@@ -52,9 +52,7 @@ export function AlertDialogWithIcon() {
         </AlertDialogHeader>
         <AlertDialogFooter
           start={
-            <Checkbox>
-              <span style={{ color: '#A0A0A0' }}>Don't show again</span>
-            </Checkbox>
+            <Checkbox muted>Don't show again</Checkbox>
           }
         >
           <AlertDialogCancel>Not now</AlertDialogCancel>

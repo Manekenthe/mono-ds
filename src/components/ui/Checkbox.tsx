@@ -13,6 +13,7 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   description?: string;
   circle?: boolean;
   card?: boolean;
+  muted?: boolean;
   onCheckedChange?: (checked: boolean) => void;
 }
 
@@ -23,6 +24,7 @@ export function Checkbox({
   description,
   circle = false,
   card = false,
+  muted = false,
   checked,
   defaultChecked = false,
   disabled,
@@ -117,7 +119,7 @@ export function Checkbox({
             fontSize: 14,
             lineHeight: '20px',
             fontWeight: 400,
-            color: disabled ? '#A0A0A0' : '#FFFFFF',
+            color: disabled || muted ? '#A0A0A0' : '#FFFFFF',
           }}
         >
           {children}

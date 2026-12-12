@@ -57,7 +57,7 @@ export default {
     You can change this anytime in your account settings.
   </AlertDialogDescription>
 </AlertDialogHeader>
-<AlertDialogFooter start={<Checkbox>Don't show again</Checkbox>}>
+<AlertDialogFooter start={<Checkbox muted>Don't show again</Checkbox>}>
   <AlertDialogCancel>Not now</AlertDialogCancel>
   <AlertDialogAction>Enable backups</AlertDialogAction>
 </AlertDialogFooter>`, 4)),
@@ -96,7 +96,7 @@ export default {
     ['AlertDialog', 'Root that holds the open state'],
     ['Trigger', 'Element that opens the dialog'],
     ['Overlay', 'Full-screen layer behind the dialog'],
-    ['Content', 'Centered panel, up to 460px wide, radius 16'],
+    ['Content', 'Centered panel, up to 480px wide, radius 16'],
     ['Icon', 'Optional 20px icon before the title, info or warning'],
     ['Title', 'Heading, 18px medium'],
     ['Description', 'Supporting text, 14px muted'],

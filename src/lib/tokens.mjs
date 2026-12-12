@@ -71,6 +71,8 @@ export const motion = [
   { name: 'fast', value: '150ms', usage: 'Hover transitions: background, border, color' },
   { name: 'accordion-open', value: '300ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)', usage: 'Accordion content opens' },
   { name: 'accordion-close', value: '200ms', easing: 'cubic-bezier(0.4, 0, 1, 1)', usage: 'Accordion content closes' },
+  { name: 'dialog-open', value: '220ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)', usage: 'Dialog opens: opacity 0 to 1, scale 0.95 to 1, translate Y 8px to 0' },
+  { name: 'dialog-close', value: '150ms', easing: 'cubic-bezier(0.4, 0, 1, 1)', usage: 'Dialog closes, reverse of opening' },
 ];
 
 export const icons = [
