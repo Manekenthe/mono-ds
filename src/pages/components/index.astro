@@ -4,6 +4,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 const components = [
   { name: 'Accordion', desc: 'Expandable sections that reveal content.', ready: true },
   { name: 'Alert', desc: 'Contextual feedback messages.', ready: true },
+  { name: 'Alert Dialog', desc: 'Modal that interrupts the user and needs a response.', ready: true },
   { name: 'Avatar', desc: 'User profile image or initials.', ready: true },
   { name: 'Badge', desc: 'Status and label indicators.', ready: true },
   { name: 'Breadcrumb', desc: 'Hierarchical navigation path.', ready: true },
@@ -30,7 +31,7 @@ const components = [
     {components.map((c) => (
       c.ready ? (
         <a
-          href={`/components/${c.name.toLowerCase()}`}
+          href={`/components/${c.name.toLowerCase().replace(' ', '-')}`}
           class="group p-4 border border-border rounded-md bg-surface hover:border-muted transition-all duration-150"
         >
           <p class="font-mono text-sm font-medium text-white mb-1">{c.name}</p>
