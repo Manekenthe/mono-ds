@@ -12,7 +12,7 @@ import { CheckboxGroup } from "@/components/ui/checkbox-group"`,
   examples: [
     {
       id: 'default', title: 'Default', preview: 'CheckboxGroupDefault', desc: '',
-      code: `<CheckboxGroup defaultValue={["email", "push", "sms"]}>
+      code: `<CheckboxGroup>
   <Checkbox value="email">Email notifications</Checkbox>
   <Checkbox value="push">Push notifications</Checkbox>
   <Checkbox value="sms">SMS alerts</Checkbox>
@@ -21,7 +21,7 @@ import { CheckboxGroup } from "@/components/ui/checkbox-group"`,
     {
       id: 'with-disabled-item', title: 'With Disabled Item', preview: 'CheckboxGroupWithDisabledItem',
       desc: 'Disable a single item. The group keeps its state.',
-      code: `<CheckboxGroup defaultValue={["pdf", "csv", "json"]}>
+      code: `<CheckboxGroup>
   <Checkbox value="pdf">PDF document</Checkbox>
   <Checkbox value="csv" disabled>CSV spreadsheet</Checkbox>
   <Checkbox value="json">JSON data</Checkbox>
