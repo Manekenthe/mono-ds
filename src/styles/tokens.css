@@ -25,6 +25,8 @@
 
   /* Color: other */
   --color-secondary-hover: #252525;
+  --color-surface-disabled: #141414;
+  --color-border-disabled: #222222;
   --color-accent: #55CFFF;
   --color-purple: #6F42C1;
 

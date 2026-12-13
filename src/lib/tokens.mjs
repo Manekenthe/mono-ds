@@ -18,6 +18,8 @@ export const colors = {
   ],
   other: [
     { name: 'secondary-hover', value: '#252525', usage: 'Hover of the secondary button' },
+    { name: 'surface-disabled', value: '#141414', usage: 'Fill of a disabled unchecked checkbox' },
+    { name: 'border-disabled', value: '#222222', usage: 'Stroke of a disabled unchecked checkbox' },
     { name: 'accent', value: '#55CFFF', usage: 'Code syntax: tags and brackets' },
     { name: 'purple', value: '#6F42C1', usage: 'Code syntax: props' },
   ],
