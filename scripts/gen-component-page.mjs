@@ -53,7 +53,7 @@ const copyIcon = '<svg width="16" height="16" viewBox="0 0 32 32" fill="currentC
 const tabBtn = (id, tab, label, active) => `<button onclick="show('${id}','${tab}',this)" class="preview-tab font-mono font-medium" style="font-size:14px; line-height:20px; padding:8px 12px; border-radius:8px; background:${active ? '#2A2A2A' : 'transparent'}; color:${active ? '#FFFFFF' : '#A0A0A0'}; border:none; cursor:pointer;">${label}</button>`;
 
 function previewBlock(ex, key) {
-  const wrap = ex.fullWidth ? 'display:block;' : 'display:flex; align-items:center; justify-content:center;';
+  const wrap = ex.fullWidth ? 'display:block;' : ex.wide ? 'display:flex; align-items:center; overflow-x:auto;' : 'display:flex; align-items:center; justify-content:center;';
   return `      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <div style="display:flex; gap:4px;">
           ${tabBtn(key, 'preview', 'Preview', true)}
@@ -62,7 +62,7 @@ function previewBlock(ex, key) {
         <button onclick="copySection('${key}', this)" class="copy-btn" style="color:#A0A0A0; background:none; border:none; cursor:pointer; display:flex; padding:0;" aria-label="Copy">${copyIcon}</button>
       </div>
       <div id="${key}-preview" class="preview-box" style="border:1px solid #2A2A2A; background:#121212; border-radius:8px; ${wrap}">
-        <${ex.preview} client:load />
+${ex.wide ? `        <div style="margin:0 auto; flex:none;"><${ex.preview} client:load /></div>` : `        <${ex.preview} client:load />`}
       </div>
       <pre id="${key}-code" class="hidden code-block font-mono overflow-x-auto" style="border:1px solid #2A2A2A; background:#121212; border-radius:8px; font-size:14px; line-height:20px; margin:0; padding:24px; color:#FFFFFF;"><code>${highlight(ex.code)}</code></pre>`;
 }

@@ -52,3 +52,30 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .mono-dialog-content, .mono-dialog-overlay { animation: none !important; }
 }
+
+/* Calendar day: focus ring (primary, 1px) */
+.mono-calendar-day { position: relative; outline: none; }
+.mono-calendar-day:focus-visible { outline: 1px solid #0071FC; outline-offset: 0; z-index: 1; }
+
+/* Popover motion: same feel as the dialog, slides 8px from the trigger side */
+.mono-popover-content { transform-origin: var(--radix-popover-content-transform-origin); --mono-popover-offset: translateY(-8px); }
+.mono-popover-content[data-side="top"]    { --mono-popover-offset: translateY(8px); }
+.mono-popover-content[data-side="left"]   { --mono-popover-offset: translateX(8px); }
+.mono-popover-content[data-side="right"]  { --mono-popover-offset: translateX(-8px); }
+@keyframes mono-popover-in {
+  from { opacity: 0; transform: var(--mono-popover-offset) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes mono-popover-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: var(--mono-popover-offset) scale(0.95); }
+}
+.mono-popover-content[data-state="open"] {
+  animation: mono-popover-in var(--duration-popover-open, 220ms) var(--ease-popover-open, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.mono-popover-content[data-state="closed"] {
+  animation: mono-popover-out var(--duration-popover-close, 150ms) var(--ease-popover-close, cubic-bezier(0.4, 0, 1, 1)) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono-popover-content { animation: none !important; }
+}
