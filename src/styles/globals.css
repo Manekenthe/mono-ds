@@ -79,3 +79,63 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .mono-popover-content { animation: none !important; }
 }
+
+/* Input: 1px stroke centered on the edge (box-shadow, size unchanged).
+   Shadow layers: outer stroke, inner stroke, focus ring. */
+.mono-input {
+  --mono-input-stroke: #2A2A2A;
+  --mono-input-ring: 0.5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: #121212;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #FFFFFF;
+  box-shadow:
+    0 0 0 0.5px var(--mono-input-stroke),
+    inset 0 0 0 0.5px var(--mono-input-stroke),
+    0 0 0 var(--mono-input-ring) #2A2A2A;
+  transition: box-shadow var(--duration-fast, 150ms) ease;
+}
+.mono-input:hover:not([data-disabled]) { --mono-input-stroke: #A0A0A0; }
+.mono-input:focus-within:not([data-disabled]) { --mono-input-stroke: #A0A0A0; --mono-input-ring: 3.5px; }
+.mono-input[data-disabled] { --mono-input-stroke: #222222; background: #141414; cursor: not-allowed; }
+
+.mono-input-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+}
+.mono-input-control::placeholder { color: #A0A0A0; opacity: 1; }
+.mono-input[data-disabled] .mono-input-control { color: #2A2A2A; cursor: not-allowed; }
+.mono-input[data-disabled] .mono-input-control::placeholder { color: #2A2A2A; }
+
+.mono-input-icon { display: inline-flex; flex: none; color: #A0A0A0; }
+.mono-input[data-disabled] .mono-input-icon { color: #2A2A2A; }
+
+/* File: native input stays for focus and picking, label text is drawn by us (not localized) */
+.mono-input[data-file] { cursor: pointer; }
+.mono-input-file-native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.mono-input[data-disabled] .mono-input-file-native { cursor: not-allowed; }
+.mono-input-file-button { flex: none; color: #FFFFFF; }
+.mono-input-file-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #A0A0A0; }
+.mono-input[data-disabled] .mono-input-file-button,
+.mono-input[data-disabled] .mono-input-file-name { color: #2A2A2A; }
