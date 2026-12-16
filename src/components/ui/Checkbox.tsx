@@ -126,6 +126,8 @@ export function Checkbox({
         alignItems: 'flex-start',
         gap: 8,
         cursor: disabled ? 'not-allowed' : 'pointer',
+        // checkbox without text keeps the 20px row height, so it centers against a label
+        minHeight: !compact && !card && !children && !description ? 20 : undefined,
         ...cardStyle,
         ...style,
       }}
@@ -150,21 +152,23 @@ export function Checkbox({
       >
         {isMixed ? <IconMinus /> : isChecked && <IconCheck />}
       </span>
-      <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <span
-          style={{
-            fontSize: 14,
-            lineHeight: compact ? '16px' : '20px',
-            fontWeight: 400,
-            color: disabled || muted ? '#A0A0A0' : '#FFFFFF',
-          }}
-        >
-          {children}
+      {(children || description) && (
+        <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <span
+            style={{
+              fontSize: 14,
+              lineHeight: compact ? '16px' : '20px',
+              fontWeight: 400,
+              color: disabled || muted ? '#A0A0A0' : '#FFFFFF',
+            }}
+          >
+            {children}
+          </span>
+          {description && (
+            <span style={{ fontSize: 12, lineHeight: '16px', fontWeight: 500, color: '#A0A0A0' }}>{description}</span>
+          )}
         </span>
-        {description && (
-          <span style={{ fontSize: 12, lineHeight: '16px', fontWeight: 500, color: '#A0A0A0' }}>{description}</span>
-        )}
-      </span>
+      )}
     </label>
   );
 }
