@@ -139,3 +139,11 @@ html, body {
 .mono-input-file-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #A0A0A0; }
 .mono-input[data-disabled] .mono-input-file-button,
 .mono-input[data-disabled] .mono-input-file-name { color: #2A2A2A; }
+
+/* Pagination: the list has a 12px gap, neighbouring page buttons sit 4px apart */
+.mono-pagination-content > li:has(> [data-page]) + li:has(> [data-page]) { margin-left: -8px; }
+/* Current page: fill + 1px stroke centered on the edge (size unchanged) */
+.mono-pagination-control[data-active] {
+  background: #1A1A1A;
+  box-shadow: 0 0 0 0.5px #2A2A2A, inset 0 0 0 0.5px #2A2A2A;
+}
