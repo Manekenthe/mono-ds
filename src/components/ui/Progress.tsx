@@ -62,11 +62,11 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function
         aria-valuenow={Math.min(max, Math.max(0, value))}
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : ariaLabel}
-        className={variant === 'segmented' ? 'flex h-[16px] items-stretch justify-between' : 'h-[6px] overflow-hidden rounded-full bg-[#2A2A2A]'}
+        className={variant === 'segmented' ? 'flex h-[16px] items-stretch justify-between' : 'h-[6px] overflow-hidden rounded-full bg-[#1A1A1A]'}
       >
         {variant === 'segmented'
           ? Array.from({ length: segments }, (_, i) => (
-              <span key={i} aria-hidden="true" className="block w-[1px]" style={{ background: i < active ? '#FFFFFF' : '#2A2A2A' }} />
+              <span key={i} aria-hidden="true" className="block w-[1px]" style={{ background: i < active ? '#FFFFFF' : '#1A1A1A' }} />
             ))
           : <div className="h-full rounded-full bg-white" style={{ width: `${percent}%` }} />}
       </div>

@@ -28,10 +28,10 @@ export default {
     },
   ],
   anatomy: [
-    ['Track', 'Height 6, full radius, fill 2A2A2A'],
+    ['Track', 'Height 6, full radius, fill 1A1A1A'],
     ['Progress', 'Height 6, full radius, fill FFFFFF'],
     ['Label and value', 'Geist Mono 14/20, white, 8px above the bar'],
-    ['Segment', 'Line 1x16, active FFFFFF, inactive 2A2A2A, 4px between lines'],
+    ['Segment', 'Line 1x16, active FFFFFF, inactive 1A1A1A, 4px between lines'],
   ],
   props: [
     { name: 'Progress', rows: [
