@@ -191,7 +191,7 @@ const sections = [
 
     <div id="card" style="margin-bottom:48px;">
       <h3 class="font-mono font-medium text-white" style="font-size:14px; line-height:20px; margin-bottom:4px;">Card</h3>
-      <p class="font-mono font-medium text-[#A0A0A0]" style="font-size:12px; line-height:20px; margin-bottom:16px;">The whole card is the click target. The selected card gets a lighter stroke.</p>
+      <p class="font-mono font-medium text-[#A0A0A0]" style="font-size:12px; line-height:20px; margin-bottom:16px;">The whole card is the click target. It lightens on hover, and the selected card keeps the light fill and gets a lighter stroke.</p>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <div style="display:flex; gap:4px;">
           <button onclick="show('card_x','preview',this)" class="preview-tab font-mono font-medium" style="font-size:14px; line-height:20px; padding:8px 12px; border-radius:8px; background:#2A2A2A; color:#FFFFFF; border:none; cursor:pointer;">Preview</button>
@@ -241,7 +241,7 @@ const sections = [
       <li><span class="text-white">Title</span> - Geist Mono 14/20, white, 8px from the circle</li>
       <li><span class="text-white">Description</span> - Geist Mono 12/16 medium, A0A0A0, directly under the title</li>
       <li><span class="text-white">Disabled</span> - Fill 141414, stroke 222222, title A0A0A0</li>
-      <li><span class="text-white">Card</span> - Padding 16, radius 12, stroke 2A2A2A, selected A0A0A0</li>
+      <li><span class="text-white">Card</span> - Padding 16, radius 12. Default: fill 121212, stroke 2A2A2A. Hover: fill 1A1A1A. Selected: fill 1A1A1A, stroke A0A0A0</li>
       <li><span class="text-white">Spacing</span> - 8px between options</li>
     </ul>
   </section>

@@ -26,6 +26,7 @@ export function Radio({
   const group = React.useContext(RadioGroupContext);
   const disabled = !!disabledProp || !!group?.disabled;
   const isChecked = group ? group.value === value : !!checked;
+  const [hover, setHover] = React.useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) group?.onValueChange(value);
@@ -52,17 +53,19 @@ export function Radio({
         alignSelf: 'stretch',
         padding: 16,
         borderRadius: 12,
-        background: '#121212',
+        background: (hover && !disabled) || isChecked ? '#1A1A1A' : '#121212',
         boxShadow: (() => {
           const s = isChecked ? '#A0A0A0' : STROKE;
           return `0 0 0 0.5px ${s}, inset 0 0 0 0.5px ${s}`;
         })(),
-        transition: 'box-shadow 150ms',
+        transition: 'background-color 150ms, box-shadow 150ms',
       }
     : {};
 
   return (
     <label
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
       className={cn(
         'font-mono',
         card && 'has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#0071FC]',

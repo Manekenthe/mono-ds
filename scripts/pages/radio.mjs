@@ -48,7 +48,7 @@ import { Radio } from "@/components/ui/radio"`,
     },
     {
       id: 'card', title: 'Card', preview: 'RadioCard',
-      desc: 'The whole card is the click target. The selected card gets a lighter stroke.',
+      desc: 'The whole card is the click target. It lightens on hover, and the selected card keeps the light fill and gets a lighter stroke.',
       code: `<RadioGroup defaultValue="annual">
   <Radio card value="monthly" description="Pay month-to-month, cancel anytime.">Monthly billing</Radio>
   <Radio card value="annual" description="Billed once a year. Save 20%.">Annual billing</Radio>
@@ -74,7 +74,7 @@ import { Radio } from "@/components/ui/radio"`,
     ['Title', 'Geist Mono 14/20, white, 8px from the circle'],
     ['Description', 'Geist Mono 12/16 medium, A0A0A0, directly under the title'],
     ['Disabled', 'Fill 141414, stroke 222222, title A0A0A0'],
-    ['Card', 'Padding 16, radius 12, stroke 2A2A2A, selected A0A0A0'],
+    ['Card', 'Padding 16, radius 12. Default: fill 121212, stroke 2A2A2A. Hover: fill 1A1A1A. Selected: fill 1A1A1A, stroke A0A0A0'],
     ['Spacing', '8px between options'],
   ],
   props: [
