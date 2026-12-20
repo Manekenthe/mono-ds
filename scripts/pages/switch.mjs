@@ -38,7 +38,7 @@ export default {
     },
   ],
   anatomy: [
-    ['Track', '40x22, full radius. Off: 1A1A1A. On: FFFFFF'],
+    ['Track', '40x22, full radius. Off: 2A2A2A. On: FFFFFF'],
     ['Thumb', '18x18 circle, 121212, 2px from the track edge'],
     ['Label', 'Geist Mono 14/20, white, 8px from the switch'],
     ['Description', 'Geist Mono 12/16 medium, A0A0A0, directly under the label'],

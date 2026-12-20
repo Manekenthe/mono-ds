@@ -36,7 +36,7 @@ export function Switch({
     onCheckedChange?.(e.target.checked);
   };
 
-  const trackBg = disabled ? (isChecked ? '#A0A0A0' : '#141414') : isChecked ? '#FFFFFF' : '#1A1A1A';
+  const trackBg = disabled ? (isChecked ? '#A0A0A0' : '#141414') : isChecked ? '#FFFFFF' : '#2A2A2A';
   const thumbBg = disabled ? (isChecked ? '#141414' : '#222222') : '#121212';
 
   const track = (
