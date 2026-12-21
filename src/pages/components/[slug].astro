@@ -8,7 +8,7 @@ export function getStaticPaths() {
   const components = [
     'card',
     'dialog','select',
-    'toast','tooltip'
+    'tooltip'
   ];
   return components.map((s) => ({ params: { slug: s } }));
 }
