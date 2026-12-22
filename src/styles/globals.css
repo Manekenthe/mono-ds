@@ -214,3 +214,15 @@ html, body {
 }
 .mono-toast { animation: mono-toast-in 250ms cubic-bezier(0.16, 1, 0.3, 1); }
 .mono-toast[data-state='closed'] { animation: mono-toast-out 150ms ease-in forwards; }
+
+/* Tooltip: fade and a 4px slide from the side it opens on */
+@keyframes mono-tooltip-in-top { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes mono-tooltip-in-bottom { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes mono-tooltip-in-left { from { opacity: 0; transform: translateX(4px); } to { opacity: 1; transform: none; } }
+@keyframes mono-tooltip-in-right { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+@keyframes mono-tooltip-out { from { opacity: 1; } to { opacity: 0; } }
+.mono-tooltip[data-state='delayed-open'][data-side='top'], .mono-tooltip[data-state='instant-open'][data-side='top'] { animation: mono-tooltip-in-top 150ms ease-out; }
+.mono-tooltip[data-state='delayed-open'][data-side='bottom'], .mono-tooltip[data-state='instant-open'][data-side='bottom'] { animation: mono-tooltip-in-bottom 150ms ease-out; }
+.mono-tooltip[data-state='delayed-open'][data-side='left'], .mono-tooltip[data-state='instant-open'][data-side='left'] { animation: mono-tooltip-in-left 150ms ease-out; }
+.mono-tooltip[data-state='delayed-open'][data-side='right'], .mono-tooltip[data-state='instant-open'][data-side='right'] { animation: mono-tooltip-in-right 150ms ease-out; }
+.mono-tooltip[data-state='closed'] { animation: mono-tooltip-out 100ms ease-in forwards; }
