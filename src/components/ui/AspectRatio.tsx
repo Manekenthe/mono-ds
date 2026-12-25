@@ -22,6 +22,9 @@ export const AspectRatio = React.forwardRef<HTMLDivElement, AspectRatioProps>(fu
         background: '#1A1A1A',
         borderRadius: 8,
         overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         ...style,
       }}
       {...props}
